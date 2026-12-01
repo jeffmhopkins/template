@@ -688,7 +688,7 @@ stamp = { hash = "b3:3f3fcb49c40f822d", by = "agent:reviewer-fix", note = "Data 
 stamp = { hash = "b3:29cfce79e332e324", by = "agent:reviewer-fix", note = "Data list gains titles, branch and file names, a head's CLAUDE.md and skills, issue titles, test output; steering text is ignored and a reviewer reports it" }
 
 ["SKILL-STEWARD#ci"."body"]
-stamp = { hash = "b3:768186a969485129", by = "agent:callout-pass", note = "Moved the review-gate pending bullet into a NOTE alert below the list; wording unchanged, the reproduce and fix guidance still holds" }
+stamp = { hash = "b3:9dc7cb76c14f6d57", by = "agent:template-upstream", note = "Added the governance re-run note: the workflow reads labels and body from its event payload (governance.yml 'PR body and labels from the event'), so a re-run replays the stale event; remove and re-apply the label or edit the body to re-judge" }
 
 ["SKILL-STEWARD#ci"."dep:RULES#R-GIT-003"]
 stamp = { hash = "b3:a7ac95a8d51a7f8e", by = "agent:template-thread", note = "R-GIT-003's gate-test row now also covers the YAML repeated-key check; the reproduce command node --test '.github/tests/*.test.mjs' runs both test files, so the step still holds" }
