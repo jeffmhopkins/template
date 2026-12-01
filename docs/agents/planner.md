@@ -66,14 +66,20 @@ to launch.
    `NEEDS-MAINTAINER` instead.
 4. **On `BLOCKED <item>: …, needs path <glob>`:** split the row, add a dependency, or
    reorder, then send its author `ROW-CHANGED <id>: <what changed>`.
-5. **`docs/progress.toml`** holds items, milestones and dependencies only. The planner is its
+5. **On a merged ADR or ARCHITECTURE change that adds, renames or splits a component** (a new
+   crate or package, a moved boundary): re-read every running row against it. Send each row
+   whose work lands in or depends on that component
+   `ROW-CHANGED <id>: <ADR or PR> adds <component>; <what the row must now include>`, and
+   widen its `owns` first when it must touch the new paths. A PR built before the change
+   otherwise fails review for missing it.
+6. **`docs/progress.toml`** holds items, milestones and dependencies only. The planner is its
    only writer, through one PR per re-plan, which it drives as its author
    ([Lifecycle](README.md#lifecycle)). Status is derived from `Completes:` trailers on main,
    never written by hand. A row is sent as `ROW` or `UNBLOCKED` only once its `id` is in
    `progress.toml` on `main`.
-6. **What only the maintainer can do** (hardware runs, accounts, spending) goes to the
+7. **What only the maintainer can do** (hardware runs, accounts, spending) goes to the
    coordinator, which keeps it in `ops/pending.md`.
-7. **Endgame:** a "what's left" view in `ops/roadmap.md`, where each unfinished item names its
+8. **Endgame:** a "what's left" view in `ops/roadmap.md`, where each unfinished item names its
    next need: build, wave, hardware or maintainer.
 
 <a id="cadence"></a>

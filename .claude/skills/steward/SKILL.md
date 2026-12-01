@@ -55,6 +55,11 @@ depends_on = ["RULES#R-GIT-003"]
 - Fix the cause in the PR's own files. Never weaken a check, add a suppression without a
   reason, or edit lint or CI config to get green; any of those is a declared governance
   change.
+- **`governance` still red after the label went on.** The check judges the labels and body
+  in its event, so re-running a failed run replays the old event, without the label or the
+  new "Governance change" section, and fails again. To re-judge the same head, send a new
+  event: remove `governance-approved` and apply it again (or edit the PR body). Only you
+  may do that, and only on a PR where you may apply the label at all.
 - A failure that isn't yours (main is red, a flake, an outage): say so on the PR in one line
   with the link, and push nothing for it.
 
