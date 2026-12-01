@@ -7,7 +7,7 @@ stamp = { hash = "b3:2aba7975d346daca", by = "agent:template-upstream", note = "
 stamp = { hash = "b3:ea6665c00cae7188", by = "agent:scale-batch", note = "Rewrote day 0 for ADR-0007: creates its own check-in trigger and one fresh-session trigger per role, fires each once, records them in coordinator.md and the roster roles table, starts shards at 1 then 2; no reviewer ids card. Matches AGENTS#state formats and AGENTS#lifecycle triggers" }
 
 ["AGENT-COORDINATOR#day-0"."dep:AGENTS#state"]
-stamp = { hash = "b3:219c1665e82c6d61", by = "agent:reviewer-fix", note = "AGENTS#state starting content changed for coordinator.md and review state files; day 0 still creates them from README#state, which holds" }
+stamp = { hash = "b3:c018695e81e92e3e", by = "agent:template-upstream", note = "Re-read against AGENTS#state: day 0 still says create the other ops/ files with README's starting content; the explicit list and the STOP exception are in README, consistent" }
 
 ["AGENT-COORDINATOR#marker-audit"."body"]
 stamp = { hash = "b3:889db1aef07e42c6", by = "agent:reviewer-fix", note = "Audit now decides by ## Posted from POSTED lines, treats state-file-only and rebuilt unknown rounds by it, and notes the sweep checks open PRs" }
@@ -22,7 +22,7 @@ stamp = { hash = "b3:5a0b69960e9eec85", by = "agent:drift-batch", note = "Step 2
 stamp = { hash = "b3:b3dc8ef107d92e88", by = "agent:routing-fixer", note = "Bootstrap runbook's run section gained the two-step --also-require procedure for a PR changing required checks; the device's one-time and post-intake procedure is unchanged and still matches" }
 
 ["AGENT-OPS#each-fire"."body"]
-stamp = { hash = "b3:84867e33001421e6", by = "agent:scale-batch", note = "New ops brief section: takes the role per AGENTS#lifecycle, heads-changed cheap step against ops/heads/ops.txt, then main health, lanes, mergeability, waves, issues; lines handled between fires match the message table" }
+stamp = { hash = "b3:2388a19808d23922", by = "agent:template-upstream", note = "Added the first-fire step: re-run stale Dependabot checks from before bootstrap, @dependabot rebase if still red, and run the deps check on main first (JControl day 0)" }
 
 ["AGENT-OPS#each-fire"."dep:AGENTS#lifecycle"]
 stamp = { hash = "b3:ea6665c00cae7188", by = "agent:scale-batch", note = "New ops brief section: takes the role per AGENTS#lifecycle, heads-changed cheap step against ops/heads/ops.txt, then main health, lanes, mergeability, waves, issues; lines handled between fires match the message table" }
@@ -91,7 +91,7 @@ stamp = { hash = "b3:eac96200b6d55e59", by = "agent:trust-batch", note = "New se
 stamp = { hash = "b3:7b02237c5ff640e9", by = "agent:trust-batch", note = "New section describing .claude/settings.json: allow list (check-only bootstrap, gh api reads, --disable-auto) and deny list (review-override labels, gh api method/body flags in every spelling); checked line by line against the file." }
 
 ["AGENTS#state"."body"]
-stamp = { hash = "b3:219c1665e82c6d61", by = "agent:reviewer-fix", note = "Review state now has last fire, recused, a body column and comment=posting; coordinator.md gained ## Posted; the file table rows say so" }
+stamp = { hash = "b3:c018695e81e92e3e", by = "agent:template-upstream", note = "Starting-content rules: STOP and PAUSE-builders are never created on day 0; a role recreates its own missing files at a fire, the coordinator at each check-in; the full day-0 file list is explicit and formats are exact since plan check parses roster.md" }
 
 ["AGENTS#state"."dep:TOOL#plans"]
 stamp = { hash = "b3:e26320717bd7b6a7", by = "agent:routing-fixer", note = "Rewrote: ops/maintainer.md and heads/<role>.txt added, hw/ files dropped for the hardware issue, every file's format and day-0 content; roster tables match plan.rs (role table skipped, row table read, merged/ended finished) per TOOL#plans" }
@@ -132,9 +132,6 @@ stamp = { hash = "b3:77b4d9a0d3382d15", by = "agent:trust-fixer", note = "Added 
 ["CLAUDE#which-repo"."body"]
 stamp = { hash = "b3:cf292b656a18cfa0", by = "agent:structure-pass", note = "New first section; template mode by [template].source equal to origin's owner/repo, project mode while PRODUCT.md is draft; product docs match AGENT-INTAKE#outputs" }
 
-["CLAUDE#which-repo"."dep:AGENT-INTAKE#outputs"]
-stamp = { hash = "b3:cc30d3af3f39108d", by = "agent:template-upstream", note = "Re-read against intake outputs item 7 (design calls added): intake still alone edits the product docs until its design PR merges; holds" }
-
 ["DESIGN#agents"."body"]
 stamp = { hash = "b3:c36d24429decd671", by = "agent:drift-batch", note = "New depends_on on AGENTS messages, state, lifecycle and ADR-0007; the role table, phases and trigger, stop and budget lines match them" }
 
@@ -148,7 +145,7 @@ stamp = { hash = "b3:ea6665c00cae7188", by = "agent:drift-batch", note = "New de
 stamp = { hash = "b3:9dda8e7280cc9d0d", by = "agent:reviewer-fix", note = "AGENTS#messages gained POSTED, REBUILT-STATE and TAP lines and AGENTS#state new review-state fields; the summary of how agents work still holds" }
 
 ["DESIGN#agents"."dep:AGENTS#state"]
-stamp = { hash = "b3:219c1665e82c6d61", by = "agent:reviewer-fix", note = "AGENTS#messages gained POSTED, REBUILT-STATE and TAP lines and AGENTS#state new review-state fields; the summary of how agents work still holds" }
+stamp = { hash = "b3:c018695e81e92e3e", by = "agent:template-upstream", note = "Re-read against AGENTS#state: the agents table and phases are unaffected by the day-0 file list" }
 
 ["DESIGN#build-plan"."body"]
 stamp = { hash = "b3:a396821b70eee0e0", by = "agent:drift-batch", note = "New depends_on ADR-0007; the dry-run list still names the trigger and board checks ADR-0007 relies on; step 1 no longer names an ADR range" }
@@ -610,10 +607,7 @@ stamp = { hash = "b3:d64141081adc2a87", by = "agent:routing-fixer", note = "New:
 stamp = { hash = "b3:cf292b656a18cfa0", by = "agent:routing-fixer", note = "New: each CHANGELOG version is tagged v<version> at its merge commit by the maintainer, as an outside action needing their words" }
 
 ["RUNBOOK-TEMPLATE-UPGRADE#what"."body"]
-stamp = { hash = "b3:b2f603530fe1e778", by = "agent:drift-batch", note = "Added how template and project ADRs share one number sequence, and a Ported-from line that lets later upgrades find ported ADRs; the comes-over and never-overwritten lists are unchanged" }
-
-["RUNBOOK-TEMPLATE-UPGRADE#what"."dep:AGENT-INTAKE#outputs"]
-stamp = { hash = "b3:cc30d3af3f39108d", by = "agent:template-upstream", note = "Re-read against intake outputs item 7: the project-instructions additions are already listed as never overwritten, which now includes the design calls" }
+stamp = { hash = "b3:92e83e0031b66390", by = "agent:template-upstream", note = "Removed 'lanes in repo.toml' from the never-overwritten list: lanes live in lanes.toml, already listed; matches the intake outputs fix" }
 
 ["RUNBOOK-WAVES#current"."body"]
 stamp = { hash = "b3:8aa60d15758aa947", by = "agent:skeleton-verifier", note = "Checked against DOCS#merge: merge-main --from wave/<name> merges origin/wave/<name>, resolves ledger and generated-block conflicts, lists stale sections; merge never rebase" }
@@ -679,7 +673,7 @@ stamp = { hash = "b3:e15ac4aa184b62c5", by = "agent:reviewer-fix", note = "Added
 stamp = { hash = "b3:c663215dee0575a1", by = "agent:reviewer-fix", note = "Added that a sub-worker never works inside a head worktree and reads head files as git objects, matching the worker's step 2" }
 
 ["SECURITY-AGENTS#sub-workers"."dep:AGENTS#state"]
-stamp = { hash = "b3:219c1665e82c6d61", by = "agent:reviewer-fix", note = "AGENTS#state gained ## Posted, last fire, recused and the posting state; sub-workers still never write ops/ and this section still holds" }
+stamp = { hash = "b3:c018695e81e92e3e", by = "agent:template-upstream", note = "Re-read against AGENTS#state: sub-workers still never write ops/; the new self-repair rule applies to role sessions only" }
 
 ["SECURITY-AGENTS#untrusted-text"."body"]
 stamp = { hash = "b3:3f3fcb49c40f822d", by = "agent:reviewer-fix", note = "Data list gains titles, branch and file names, a head's CLAUDE.md and skills, issue titles, test output; steering text is ignored and a reviewer reports it" }

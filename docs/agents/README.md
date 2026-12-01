@@ -147,7 +147,10 @@ depends_on = ["TOOL#plans"]
 > 1. **One writer per file.** The owner's role is the file's first line. A role's own state
 >    file names the session that holds the role on its `session:` line, and only that
 >    session writes the role's files. Others read them, and message the owner to change one.
->    On day 0 the coordinator creates every file with its starting content.
+>    On day 0 the coordinator creates every file with its starting content, except `STOP`
+>    and `PAUSE-builders`: those exist only while their state holds. A role that finds one
+>    of its own files missing at a fire writes it with its starting content before anything
+>    else, and the coordinator does the same for its files at each check-in.
 > 2. **Several producers means one file per event** (`decisions/<message-id>.md`), never a
 >    shared file edited by many.
 > 3. **Write a temp file, then rename.** Readers ignore `*.tmp`.
@@ -178,7 +181,12 @@ depends_on = ["TOOL#plans"]
 | `heads/<role>.txt` | that role | the `scripts/repo heads-changed` state for its fire |
 
 **Formats.** Each file's first line is its owner's role. What follows, with the starting
-content the coordinator writes on day 0:
+content the coordinator writes on day 0. Day 0 is done when `maintainer.md`, `roster.md`,
+`coordinator.md`, `pending.md`, `planner.md`, `launch.md`, `roadmap.md`,
+`review/state-0.md`, `ops.md`, `mode.md`, `lanes.md`, `waves.md` and `board.md` all exist,
+and `STOP` and `PAUSE-builders` don't; a `review/state-<shard>.md` for each later shard is
+added when its reviewer starts. Use the formats below exactly: `scripts/repo plan check`
+parses `roster.md`, and every role reads the others' files.
 
 - `maintainer.md`: `author_id: <user_…>`, then `source: <message id>`: the maintainer's first
   message in the project, whose author kind is `user`. It changes only on the maintainer's
