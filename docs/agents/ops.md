@@ -38,7 +38,13 @@ depends_on = ["AGENTS#lifecycle"]
    `last fire:` and end the turn.
 3. Otherwise, in this order: [main's health](#main-health), [lanes](#serial-lanes),
    [mergeability](#mergeability), [waves](#waves), then [issues](#issues).
-4. Between fires, act on lines as they arrive: `MAIN-RED`, `MERGED`, `LANE-READY`,
+4. **First fire** (`last fire: none`): Dependabot PRs opened before bootstrap ran their
+   checks without its labels, variables and rulesets, so a red check on them may be stale.
+   Re-run each one's failed jobs, and comment `@dependabot rebase` on any that still fail
+   against the current `main`. Then run `scripts/repo stack run deps` on `main`: an advisory
+   published since the template's release turns `deps` red, and a red `main` holds every
+   merge. Fix it first, as for the [weekly sweep](#issues), before anything else lands.
+5. Between fires, act on lines as they arrive: `MAIN-RED`, `MERGED`, `LANE-READY`,
    `DECLINED`, `BLOCKED … needs #<pr>` and `HW-RESULT`.
 
 <a id="main-health"></a>
