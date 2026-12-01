@@ -46,7 +46,8 @@ The maintainer's side of the same steps is in
 4. The coordinator records the maintainer's user id in `ops/maintainer.md` from their first
    message, creates the other `ops/` files with their starting content (below), and creates
    its own check-in trigger. It then starts intake, and creates and fires the `reviewer-0`
-   trigger, so intake's design PR can be reviewed.
+   trigger, so intake's design PR can be reviewed. If `main` is already red, it starts ops
+   now too ([coordinator › Day 0](coordinator.md#day-0)).
 5. On `INTAKE-DONE`, the coordinator asks the maintainer to paste the instructions again and
    re-run bootstrap, since intake may have changed both. It creates and fires the triggers
    for the planner, `reviewer-1`, ops and the board, then launches the first builders from

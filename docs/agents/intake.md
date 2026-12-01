@@ -79,6 +79,8 @@ itself. The questions it must settle on day 0:
   tracking issue is fine;
 - flaky tests: may ops quarantine one for up to 24 hours, with a tracking issue? (template
   default: yes)
+- design calls they keep: for a product with a GUI, do they pick its look from mockups
+  before a builder finalizes it? (rec: yes when the look matters to them)
 
 **Round 3: confirm.** One message restating every answer and every agent-tier pick
 ("picked X; strike to change"), plus two cards:
@@ -111,7 +113,8 @@ A design PR into the repo:
    ([template-upgrade runbook](../runbooks/template-upgrade.md#compare)). The serial lanes
    they can foresee go in `lanes.toml`, one line each, not in `repo.toml`
    ([serial-lanes runbook](../runbooks/serial-lanes.md#declare)).
-7. The project-instructions additions: daily budget, hardware cadence, the quarantine answer.
+7. The project-instructions additions: daily budget, hardware cadence, the quarantine answer,
+   and the design calls the maintainer keeps (or that placeholder deleted).
 8. The README badges and their `docs/external.toml` entries: replace the template's repo
    (`[template].source`) with the project's. The `template-repo` entry keeps naming the
    template.

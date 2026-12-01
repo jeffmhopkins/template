@@ -51,6 +51,22 @@ Follow the day 0 order in [README.md](README.md#day-0-order).
   board start on `INTAKE-DONE`. Fire each new trigger once at once (`fire_trigger`), and
   record every trigger in `## Triggers` in `ops/coordinator.md` and in the roster's roles
   table. Pin the board artifact once its first fire has made it.
+- **No `create_trigger`?** A project's chat session may not have the trigger tools. Then
+  roles stall between nudges, so:
+  1. Ask the maintainer once, in the chat, to create the triggers from a Claude Code session
+     that has them, listing each one's role, cron, prompt and session setting exactly as
+     above. Record each in `## Triggers` as it appears, by its id.
+  2. Until then, be the clock. Schedule your own check-in with `send_later` every 2 hours.
+     At each check-in, for each role whose `last fire:` in its state file is over an hour
+     old, start a session with that role's trigger prompt, or `send_message` that prompt to
+     the session on its `session:` line if that session is idle. Record the role in
+     `## Triggers` as `<role> | manual | hourly | on`.
+- **Main's health.** Once bootstrap has run, check `main`'s required checks. If one is red
+  (on day 0, usually a `deps` advisory published since the template's release), create
+  and fire the ops trigger at once rather than on `INTAKE-DONE`, so ops fixes `main`
+  before intake's design PR needs to merge.
+- **Missing files.** At each check-in, recreate any of your own `ops/` files that is
+  missing, with its starting content ([README › State](README.md#state)).
 - **Shards.** The roster starts as `shards: 1 from #1`. When `reviewer-1` starts, append
   `2 from #<n>`, where `<n>` is one more than the highest issue or PR number so far.
 

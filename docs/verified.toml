@@ -1,7 +1,7 @@
 # Verification stamps: one entry per section input. Written by `repo docs verify`; never edit by hand.
 
 ["AGENT-COORDINATOR#day-0"."body"]
-stamp = { hash = "b3:1fbf1ed9e5b5ef3d", by = "agent:scale-batch", note = "Rewrote day 0 for ADR-0007: creates its own check-in trigger and one fresh-session trigger per role, fires each once, records them in coordinator.md and the roster roles table, starts shards at 1 then 2; no reviewer ids card. Matches AGENTS#state formats and AGENTS#lifecycle triggers" }
+stamp = { hash = "b3:2aba7975d346daca", by = "agent:template-upstream", note = "Added: a fallback when create_trigger is missing (maintainer creates the triggers; meanwhile send_later check-ins and manual role fires), starting ops at once if main is red after bootstrap, and recreating own missing ops/ files at each check-in" }
 
 ["AGENT-COORDINATOR#day-0"."dep:AGENTS#lifecycle"]
 stamp = { hash = "b3:ea6665c00cae7188", by = "agent:scale-batch", note = "Rewrote day 0 for ADR-0007: creates its own check-in trigger and one fresh-session trigger per role, fires each once, records them in coordinator.md and the roster roles table, starts shards at 1 then 2; no reviewer ids card. Matches AGENTS#state formats and AGENTS#lifecycle triggers" }
@@ -133,7 +133,7 @@ stamp = { hash = "b3:77b4d9a0d3382d15", by = "agent:trust-fixer", note = "Added 
 stamp = { hash = "b3:cf292b656a18cfa0", by = "agent:structure-pass", note = "New first section; template mode by [template].source equal to origin's owner/repo, project mode while PRODUCT.md is draft; product docs match AGENT-INTAKE#outputs" }
 
 ["CLAUDE#which-repo"."dep:AGENT-INTAKE#outputs"]
-stamp = { hash = "b3:f668d79375d2f401", by = "agent:template-upstream", note = "Re-read against the intake outputs change: which-repo only says intake edits the product docs until its design PR merges; still holds" }
+stamp = { hash = "b3:88cd47f34665d650", by = "agent:template-upstream", note = "This branch added intake item 7's design calls; merging main (#9 to #12 squashed) kept item 6's lanes.toml text identical. which-repo only says intake alone edits product docs until its design PR merges; holds" }
 
 ["DESIGN#agents"."body"]
 stamp = { hash = "b3:c36d24429decd671", by = "agent:drift-batch", note = "New depends_on on AGENTS messages, state, lifecycle and ADR-0007; the role table, phases and trigger, stop and budget lines match them" }
@@ -385,7 +385,7 @@ stamp = { hash = "b3:773b624bd2b6917a", by = "agent:reviewer-fix", note = "Marke
 stamp = { hash = "b3:aac3f558a95a2f15", by = "agent:scale-batch", note = "AGENT-INTAKE#the-rounds changed only the round 3 maintainer-only card wording (label asked later on a ready-to-land card); the three-round summary here still holds" }
 
 ["GETTING-STARTED#intake"."dep:AGENT-INTAKE#the-rounds"]
-stamp = { hash = "b3:5e76f7283e1a3278", by = "agent:drift-batch", note = "Round 2 gained the private-repo security contact question; this summary of round 2 still holds without listing every card" }
+stamp = { hash = "b3:401614d4c10bfbfc", by = "agent:template-upstream", note = "Re-read against the new round-2 design-calls question: the round summary lists examples, not every card; holds" }
 
 ["GETTING-STARTED#safety"."body"]
 stamp = { hash = "b3:7826a4d005128932", by = "agent:reviewer-fix", note = "Edited: checks run only on a main or wave base, reviewers report POSTED and sweep open PRs' markers, and a card tap is confirmed with the coordinator's session" }
@@ -418,7 +418,7 @@ stamp = { hash = "b3:e43fb28ec900f55d", by = "agent:template-upstream", note = "
 stamp = { hash = "b3:48a2c7deb066e4ab", by = "agent:drift-batch", note = "Step 5 now says a device run may ask them to run gh auth login once, matching device.md#bootstrap step 2; the other steps are unchanged" }
 
 ["GETTING-STARTED#start"."dep:AGENTS#day-0-order"]
-stamp = { hash = "b3:dc1c18b93d748237", by = "agent:scale-batch", note = "Dropped the reviewer-ids step and its warning, renumbered to 7 steps; step 6 says bootstrap already set the trusted reviewer roles; matches AGENTS#day-0-order and the shortened RUNBOOK-BOOTSTRAP#by-hand" }
+stamp = { hash = "b3:abdecdb63a9713c6", by = "agent:template-upstream", note = "Re-read against day-0 order step 4 (ops starts early if main is red): the maintainer's steps are unchanged; holds" }
 
 ["GETTING-STARTED#start"."dep:RUNBOOK-BOOTSTRAP#by-hand"]
 stamp = { hash = "b3:24d059ced02301ec", by = "agent:scale-batch", note = "Dropped the reviewer-ids step and its warning, renumbered to 7 steps; step 6 says bootstrap already set the trusted reviewer roles; matches AGENTS#day-0-order and the shortened RUNBOOK-BOOTSTRAP#by-hand" }
@@ -541,7 +541,7 @@ stamp = { hash = "b3:c2bf18c3155df7de", by = "agent:template-upstream", note = '
 stamp = { hash = "b3:24d059ced02301ec", by = "agent:scale-batch", note = "Removed the step to set REVIEWER_SESSIONS and its warning; four steps remain, matching the list bootstrap.sh prints and AGENTS#day-0-order, which no longer has an ids card" }
 
 ["RUNBOOK-BOOTSTRAP#by-hand"."dep:AGENTS#day-0-order"]
-stamp = { hash = "b3:dc1c18b93d748237", by = "agent:scale-batch", note = "Removed the step to set REVIEWER_SESSIONS and its warning; four steps remain, matching the list bootstrap.sh prints and AGENTS#day-0-order, which no longer has an ids card" }
+stamp = { hash = "b3:abdecdb63a9713c6", by = "agent:template-upstream", note = "Re-read against day-0 order step 4: the by-hand list is unchanged; holds" }
 
 ["RUNBOOK-BOOTSTRAP#by-hand"."file:scripts/bootstrap.sh"]
 stamp = { hash = "b3:c2bf18c3155df7de", by = "agent:template-upstream", note = "Re-read: the by-hand list printed at the end of the script is unchanged" }
@@ -613,7 +613,7 @@ stamp = { hash = "b3:cf292b656a18cfa0", by = "agent:routing-fixer", note = "New:
 stamp = { hash = "b3:92e83e0031b66390", by = "agent:template-upstream", note = "Removed 'lanes in repo.toml' from the never-overwritten list: lanes live in lanes.toml, already listed; matches the intake outputs fix" }
 
 ["RUNBOOK-TEMPLATE-UPGRADE#what"."dep:AGENT-INTAKE#outputs"]
-stamp = { hash = "b3:f668d79375d2f401", by = "agent:template-upstream", note = "Removed 'lanes in repo.toml' from the never-overwritten list: lanes live in lanes.toml, already listed; matches the intake outputs fix" }
+stamp = { hash = "b3:88cd47f34665d650", by = "agent:template-upstream", note = "This branch: project-instructions additions incl. design calls stay never-overwritten. Main (#11 squashed): lanes in lanes.toml, already project-owned. Holds against the merged intake outputs" }
 
 ["RUNBOOK-WAVES#current"."body"]
 stamp = { hash = "b3:8aa60d15758aa947", by = "agent:skeleton-verifier", note = "Checked against DOCS#merge: merge-main --from wave/<name> merges origin/wave/<name>, resolves ledger and generated-block conflicts, lists stale sections; merge never rebase" }
