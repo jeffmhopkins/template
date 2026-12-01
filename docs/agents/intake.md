@@ -104,11 +104,13 @@ A design PR into the repo:
 3. `docs/ARCHITECTURE.md`: a skeleton of components, boundaries, data model and process model.
 4. The maintainer-tier ADRs, as `proposed`, then `accepted` on their card.
 5. Domain rules in `docs/RULES.md` (for example real-time or protocol rules).
-6. `repo.toml`: stack pack, required checks, the serial lanes they can foresee, and
-   `[template].commit`: the template commit whose tree equals this repo's first commit's
-   tree. Find it with `git rev-parse <first commit>^{tree}` and, after fetching the
-   template's `main`, `git log --format='%H %T' FETCH_HEAD`
-   ([template-upgrade runbook](../runbooks/template-upgrade.md#compare)).
+6. `repo.toml`: stack pack, required checks and `[template].commit`, the template commit
+   whose tree equals this repo's first commit's tree. Find it with
+   `git rev-parse <first commit>^{tree}` and, after fetching the template's `main`,
+   `git log --format='%H %T' FETCH_HEAD`
+   ([template-upgrade runbook](../runbooks/template-upgrade.md#compare)). The serial lanes
+   they can foresee go in `lanes.toml`, one line each, not in `repo.toml`
+   ([serial-lanes runbook](../runbooks/serial-lanes.md#declare)).
 7. The project-instructions additions: daily budget, hardware cadence, the quarantine answer.
 8. The README badges and their `docs/external.toml` entries: replace the template's repo
    (`[template].source`) with the project's. The `template-repo` entry keeps naming the
